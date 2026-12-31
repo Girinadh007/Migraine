@@ -244,13 +244,13 @@ function localMLFallback(input: SymptomInput): MLPredictionResult {
 }
 
 export async function runHybridClassification(input: SymptomInput): Promise<HybridClassificationResult> {
-  const apiUrl = import.meta.env.VITE_ML_API_URL || 'http://localhost:8000';
+  const apiUrl = import.meta.env.VITE_ML_API_URL || 'https://migraine-wgak.onrender.com';
   const ichd3 = evaluateICHD3(input);
   let ml: MLPredictionResult | null = null;
 
   try {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 3500);
+    const timer = setTimeout(() => controller.abort(), 10000);
     const res = await fetch(`${apiUrl}/classify`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

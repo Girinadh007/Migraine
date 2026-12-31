@@ -175,26 +175,26 @@ export function AdminPage() {
       });
     }
 
-    // 4. FastAPI ML endpoint
+    // 4. FastAPI ML endpoint (Render)
     const t3 = performance.now();
-    const mlUrl = import.meta.env.VITE_ML_API_URL || 'http://localhost:8000';
+    const mlUrl = import.meta.env.VITE_ML_API_URL || 'https://migraine-wgak.onrender.com';
     try {
       const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 2500);
+      const timer = setTimeout(() => ctrl.abort(), 10000);
       const res = await fetch(`${mlUrl}/health`, { signal: ctrl.signal });
       clearTimeout(timer);
       results.push({
-        service: 'FastAPI ML (.pkl)',
+        service: 'FastAPI ML (Render)',
         status: res.ok ? 'online' : 'degraded',
         latencyMs: Math.round(performance.now() - t3),
-        note: res.ok ? 'Model loaded & serving' : `HTTP ${res.status}`,
+        note: res.ok ? 'Soft Ensemble live on Render' : `HTTP ${res.status}`,
       });
     } catch {
       results.push({
-        service: 'FastAPI ML (.pkl)',
+        service: 'FastAPI ML (Render)',
         status: 'degraded',
         latencyMs: 0,
-        note: 'Offline — local JS fallback active',
+        note: 'Sleeping/offline — local JS fallback active',
       });
     }
 

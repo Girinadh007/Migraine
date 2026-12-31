@@ -34,7 +34,7 @@ jobs:
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
-          VITE_ML_API_URL: ${{ secrets.VITE_ML_API_URL }}
+          VITE_ML_API_URL: ${{ secrets.VITE_ML_API_URL || 'https://migraine-wgak.onrender.com' }}
         run: |
           npm ci
           npm run build
