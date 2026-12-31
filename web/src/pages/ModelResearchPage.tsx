@@ -1,4 +1,5 @@
-import { Award, BarChart3, Database } from 'lucide-react';
+import { Award, BarChart3, Database, Lock } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import {
   Bar,
   BarChart,
@@ -9,6 +10,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { useApp } from '../context/AppContext';
 import benchmarkData from '../data/benchmarkMetrics.json';
 
 const SHORT_CLASSES: Record<string, string> = {
@@ -22,6 +24,19 @@ const SHORT_CLASSES: Record<string, string> = {
 };
 
 export function ModelResearchPage() {
+  const { t } = useTranslation();
+  const { user } = useApp();
+
+  if (user?.role !== 'admin') {
+    return (
+      <div className="card p-12 text-center space-y-3 max-w-lg mx-auto my-12">
+        <Lock className="w-10 h-10 text-rose-500 mx-auto" />
+        <h2 className="text-xl font-bold text-slate-900">Admin Access Required</h2>
+        <p className="text-sm text-slate-500">{t('admin.accessDenied')}</p>
+      </div>
+    );
+  }
+
   const bestEntry = benchmarkData.models.find((m) => m.model === benchmarkData.best_model);
   const comparisonRows = benchmarkData.models.map((m) => ({
     name: m.model.replace(' (Class-Weighted', '\n(CW').replace(' (Balanced + SMOTE)', '\n(SMOTE)'),

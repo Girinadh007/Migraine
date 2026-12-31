@@ -1,5 +1,5 @@
 {
-  "best_model_name": "Random Forest (Baseline)",
+  "best_model_name": "Soft Ensemble (LR + SVM + MLP, SMOTE)",
   "feature_columns": [
     "Age",
     "Duration",

@@ -27,7 +27,8 @@ import pandas as pd
 import seaborn as sns
 from imblearn.over_sampling import SMOTE
 from imblearn.pipeline import Pipeline as ImbPipeline
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import RandomForestClassifier, VotingClassifier
+from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
     accuracy_score,
     classification_report,
@@ -274,6 +275,37 @@ def main() -> None:
             ]),
         ),
         (
+            "LogReg (Balanced + SMOTE)",
+            True,
+            ImbPipeline([
+                ("scaler", StandardScaler()),
+                ("smote", SMOTE(random_state=RANDOM_STATE, k_neighbors=smote_k)),
+                ("clf", LogisticRegression(
+                    max_iter=2000,
+                    C=1.5,
+                    class_weight="balanced",
+                    random_state=RANDOM_STATE,
+                )),
+            ]),
+        ),
+        (
+            "Soft Ensemble (LR + SVM + MLP, SMOTE)",
+            True,
+            ImbPipeline([
+                ("scaler", StandardScaler()),
+                ("smote", SMOTE(random_state=RANDOM_STATE, k_neighbors=smote_k)),
+                ("clf", VotingClassifier(
+                    estimators=[
+                        ("lr", LogisticRegression(max_iter=2000, C=1.5, class_weight="balanced", random_state=RANDOM_STATE)),
+                        ("svm", SVC(kernel="rbf", C=3.0, gamma="scale", class_weight="balanced", probability=True, random_state=RANDOM_STATE)),
+                        ("mlp", MLPClassifier(hidden_layer_sizes=(64, 32), activation="relu", alpha=0.01, learning_rate_init=0.002, max_iter=600, random_state=RANDOM_STATE)),
+                    ],
+                    voting="soft",
+                    weights=[1, 2, 2],
+                )),
+            ]),
+        ),
+        (
             "SVM RBF (Class-Weighted, No SMOTE)",
             False,
             ImbPipeline([
@@ -347,10 +379,10 @@ def main() -> None:
             f"Test Macro F1: {macro_f1:.4f} | Prec: {macro_prec:.4f} | Rec: {macro_rec:.4f} | Acc: {acc:.4f}"
         )
 
-    # Sort best by Test Macro F1, tie-break with CV Macro F1
+    # Sort best by 5-Fold CV Macro F1 (most reliable on n=400), tie-break with Test Macro F1
     ranked = sorted(
         results,
-        key=lambda r: (r["test"]["macro_f1"], r["cv_5fold_macro_f1_mean"]),
+        key=lambda r: (r["cv_5fold_macro_f1_mean"], r["test"]["macro_f1"]),
         reverse=True,
     )
     best = ranked[0]

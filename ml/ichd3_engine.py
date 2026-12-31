@@ -79,7 +79,12 @@ def evaluate_ichd3(features: dict[str, Any], extras: dict[str, Any] | None = Non
     has_headache = intensity >= 1 or location > 0 or character > 0
 
     # 3. Rule-based subtype determination
-    if monocular_visual_loss and meets_migraine_headache:
+    if not has_headache and not has_typical_aura and not nausea and not vomit and not photophobia and not phonophobia and brainstem_symptoms == 0 and not motor_weakness and not monocular_visual_loss and not paresthesia and not defect:
+        subtype = "No migraine / Normal"
+        code = "Normal Screen"
+        confidence = "rule_match"
+        rationale = "No headache pain, aura, nausea/vomiting, photophobia/phonophobia, or neurological deficits reported."
+    elif monocular_visual_loss and meets_migraine_headache:
         subtype = "Retinal migraine"
         code = "ICHD-3 1.2.4"
         confidence = "rule_match"
@@ -161,13 +166,18 @@ def reconcile_hybrid(
             "summary": "Rare neurological or red-flag features detected. Do not rely on an automated migraine label; seek urgent clinical evaluation.",
         }
 
-    # Subtypes not in the 400-row CSV (Chronic / Retinal) defer to ICHD-3 rules
-    if rule_subtype in ("Chronic migraine", "Retinal migraine"):
+    # Subtypes not in the 400-row CSV (Normal / Chronic / Retinal) defer to ICHD-3 rules
+    if rule_subtype in ("No migraine / Normal", "Chronic migraine", "Retinal migraine"):
+        summary_msg = (
+            "No migraine symptoms or neurological red flags detected. Stay hydrated, keep regular sleep, and log daily check-ins for tracking."
+            if rule_subtype == "No migraine / Normal"
+            else f"ICHD-3 criteria identify {rule_subtype}, which is outside the 7-class ML training dataset."
+        )
         return {
             "status": "rule_override",
             "final_label": rule_subtype,
             "agreement": False,
-            "summary": f"ICHD-3 criteria identify {rule_subtype}, which is outside the 7-class ML training dataset.",
+            "summary": summary_msg,
         }
 
     if ml_subtype == rule_subtype:

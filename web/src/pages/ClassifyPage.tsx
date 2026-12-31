@@ -55,6 +55,31 @@ const DEFAULT_INPUT: SymptomInput = {
   migraine_days_per_month: 3,
 };
 
+const NORMAL_PRESET: SymptomInput = {
+  ...DEFAULT_INPUT,
+  Location: 0,
+  Character: 0,
+  Intensity: 0,
+  Nausea: 0,
+  Vomit: 0,
+  Phonophobia: 0,
+  Photophobia: 0,
+  Visual: 0,
+  Sensory: 0,
+  Dysphasia: 0,
+  Dysarthria: 0,
+  Vertigo: 0,
+  Tinnitus: 0,
+  Hypoacusis: 0,
+  Diplopia: 0,
+  Defect: 0,
+  Conscience: 0,
+  Paresthesia: 0,
+  aggravated_by_activity: false,
+  headache_days_per_month: 0,
+  migraine_days_per_month: 0,
+};
+
 export function ClassifyPage() {
   const { t } = useTranslation();
   const { addAttack, logEvent } = useApp();
@@ -114,11 +139,38 @@ export function ClassifyPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
-          {t('classify.title')}
-        </h1>
-        <p className="text-sm text-slate-500 mt-1 max-w-3xl">{t('classify.subtitle')}</p>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+            {t('classify.title')}
+          </h1>
+          <p className="text-sm text-slate-500 mt-1 max-w-3xl">{t('classify.subtitle')}</p>
+        </div>
+        <div className="flex items-center gap-2 shrink-0 flex-wrap">
+          <button
+            type="button"
+            onClick={() => {
+              setForm(NORMAL_PRESET);
+              setResult(null);
+              setSaved(false);
+            }}
+            className="btn-secondary text-xs py-2 border-emerald-200 text-emerald-800 hover:bg-emerald-50"
+          >
+            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+            Normal / No Symptoms Preset
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setForm(DEFAULT_INPUT);
+              setResult(null);
+              setSaved(false);
+            }}
+            className="btn-secondary text-xs py-2"
+          >
+            Typical Aura Preset
+          </button>
+        </div>
       </div>
 
       <div className="grid xl:grid-cols-12 gap-6 items-start">
@@ -407,7 +459,8 @@ export function ClassifyPage() {
                 className={`rounded-2xl p-5 border space-y-2 ${
                   result.hybrid.status === 'urgent_referral'
                     ? 'bg-rose-50 border-rose-300 text-rose-900'
-                    : result.hybrid.status === 'agreed'
+                    : result.hybrid.status === 'agreed' ||
+                        result.ichd3.ichd3_subtype === 'No migraine / Normal'
                       ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
                       : 'bg-amber-50 border-amber-200 text-amber-900'
                 }`}
@@ -415,18 +468,21 @@ export function ClassifyPage() {
                 <div className="flex items-center gap-2 font-bold text-sm">
                   {result.hybrid.status === 'urgent_referral' ? (
                     <AlertOctagon className="w-5 h-5 text-rose-600" />
-                  ) : result.hybrid.status === 'agreed' ? (
+                  ) : result.hybrid.status === 'agreed' ||
+                    result.ichd3.ichd3_subtype === 'No migraine / Normal' ? (
                     <CheckCircle2 className="w-5 h-5 text-emerald-600" />
                   ) : (
                     <AlertTriangle className="w-5 h-5 text-amber-600" />
                   )}
                   {result.hybrid.status === 'urgent_referral'
                     ? t('classify.urgentBanner')
-                    : result.hybrid.status === 'agreed'
-                      ? t('classify.agreedBanner')
-                      : result.hybrid.status === 'rule_override'
-                        ? t('classify.overrideBanner')
-                        : t('classify.mismatchBanner')}
+                    : result.ichd3.ichd3_subtype === 'No migraine / Normal'
+                      ? 'Normal — No Migraine Symptoms'
+                      : result.hybrid.status === 'agreed'
+                        ? t('classify.agreedBanner')
+                        : result.hybrid.status === 'rule_override'
+                          ? t('classify.overrideBanner')
+                          : t('classify.mismatchBanner')}
                 </div>
                 <div className="text-xl font-extrabold tracking-tight">
                   {result.hybrid.final_label}

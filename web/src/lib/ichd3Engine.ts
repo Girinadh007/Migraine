@@ -6,6 +6,11 @@ import type {
 } from '../types';
 
 export const SUBTYPE_PRECAUTIONS: Record<string, string[]> = {
+  'No migraine / Normal': [
+    'No migraine symptoms detected today — keep logging daily sleep, hydration, and stress to help personalize your baseline.',
+    'Maintain steady hydration (2–2.5L/day), consistent sleep (7–8.5h), and regular meals.',
+    'If new headache pain, visual aura, or neurological changes appear later, run a fresh symptom check.',
+  ],
   'Typical aura with migraine': [
     'Pause driving or hazardous tasks until visual/sensory aura fully resolves (typically 5–60 min).',
     'Move to a quiet, dimly lit room and hydrate; consider prescribed acute therapy at headache onset.',
@@ -106,7 +111,24 @@ export function evaluateICHD3(input: SymptomInput): ICHD3Result {
   let confidence: 'rule_match' | 'uncertain' = 'uncertain';
   let rationale = 'Symptoms do not cleanly satisfy a single primary ICHD-3 migraine subtype.';
 
-  if (input.monocular_visual_loss && meets_migraine_headache) {
+  if (
+    !has_headache &&
+    !has_typical_aura &&
+    input.Nausea === 0 &&
+    input.Vomit === 0 &&
+    input.Photophobia === 0 &&
+    input.Phonophobia === 0 &&
+    brainstem_symptoms_count === 0 &&
+    !input.motor_weakness &&
+    !input.monocular_visual_loss &&
+    input.Paresthesia === 0 &&
+    input.Defect === 0
+  ) {
+    ichd3_subtype = 'No migraine / Normal';
+    ichd3_code = 'Normal Screen';
+    confidence = 'rule_match';
+    rationale = 'No headache pain, aura, nausea/vomiting, light/sound sensitivity, or neurological deficits reported.';
+  } else if (input.monocular_visual_loss && meets_migraine_headache) {
     ichd3_subtype = 'Retinal migraine';
     ichd3_code = 'ICHD-3 1.2.4';
     confidence = 'rule_match';
@@ -269,7 +291,11 @@ export async function runHybridClassification(input: SymptomInput): Promise<Hybr
     };
   }
 
-  if (ruleSubtype === 'Chronic migraine' || ruleSubtype === 'Retinal migraine') {
+  if (
+    ruleSubtype === 'No migraine / Normal' ||
+    ruleSubtype === 'Chronic migraine' ||
+    ruleSubtype === 'Retinal migraine'
+  ) {
     return {
       ml,
       ichd3,
@@ -277,7 +303,10 @@ export async function runHybridClassification(input: SymptomInput): Promise<Hybr
         status: 'rule_override',
         final_label: ruleSubtype,
         agreement: false,
-        summary: `ICHD-3 rules detected ${ruleSubtype}, which falls outside the 7-class ML training CSV.`,
+        summary:
+          ruleSubtype === 'No migraine / Normal'
+            ? 'No migraine symptoms or neurological red flags detected. Keep logging daily check-ins to build your baseline.'
+            : `ICHD-3 rules detected ${ruleSubtype}, which falls outside the 7-class ML training CSV.`,
         precautions: SUBTYPE_PRECAUTIONS[ruleSubtype] || SUBTYPE_PRECAUTIONS.Other,
       },
     };

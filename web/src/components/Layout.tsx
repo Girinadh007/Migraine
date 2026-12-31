@@ -24,9 +24,11 @@ export function Layout() {
     { to: '/classify', label: t('nav.classify'), icon: Stethoscope },
     { to: '/diary', label: t('nav.diary'), icon: BookOpen },
     { to: '/medications', label: t('nav.medications'), icon: Pill },
-    { to: '/model', label: t('nav.model'), icon: BarChart3 },
     ...(user?.role === 'admin'
-      ? [{ to: '/admin', label: t('nav.admin'), icon: ShieldCheck }]
+      ? [
+          { to: '/model', label: t('nav.model'), icon: BarChart3 },
+          { to: '/admin', label: t('nav.admin'), icon: ShieldCheck },
+        ]
       : []),
   ];
 
