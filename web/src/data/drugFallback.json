@@ -1,0 +1,58 @@
+{
+  "sumatriptan": {
+    "name": "Sumatriptan",
+    "drug_class": "triptan",
+    "indications": "Acute treatment of migraine attacks with or without aura in adults.",
+    "warnings": "Avoid in uncontrolled hypertension, coronary artery disease, or hemiplegic/basilar migraine. Limit acute use to < 10 days/month to prevent MOH.",
+    "drug_interactions": "Do not combine with ergotamines within 24 hours, MAO inhibitors, or other triptans. Caution with SSRIs/SNRIs (serotonin syndrome risk)."
+  },
+  "rizatriptan": {
+    "name": "Rizatriptan",
+    "drug_class": "triptan",
+    "indications": "Acute treatment of migraine with or without aura.",
+    "warnings": "Reduce dose to 5 mg if taking propranolol. Avoid in hemiplegic or brainstem migraine and ischemic heart disease.",
+    "drug_interactions": "Interacts with propranolol (increases rizatriptan exposure ~70%), ergot derivatives (within 24h), MAOIs, and SSRIs/SNRIs."
+  },
+  "ibuprofen": {
+    "name": "Ibuprofen",
+    "drug_class": "nsaid",
+    "indications": "Mild-to-moderate acute migraine pain and inflammatory headaches.",
+    "warnings": "GI bleeding, kidney strain, and cardiovascular risks with prolonged high-dose use. MOH threshold: ≥ 15 days/month.",
+    "drug_interactions": "Avoid combining with anticoagulants (warfarin), lithium, methotrexate, or multiple NSAIDs (naproxen, aspirin)."
+  },
+  "naproxen": {
+    "name": "Naproxen",
+    "drug_class": "nsaid",
+    "indications": "Acute migraine relief; often paired with triptans for sustained relief.",
+    "warnings": "Take with food. Monitor GI irritation and renal function. MOH threshold: ≥ 15 days/month.",
+    "drug_interactions": "May interact with blood thinners, ACE inhibitors, SSRIs, and other NSAIDs."
+  },
+  "acetaminophen": {
+    "name": "Paracetamol / Acetaminophen",
+    "drug_class": "simple_analgesic",
+    "indications": "Mild migraine pain relief, useful when NSAIDs or triptans are contraindicated.",
+    "warnings": "Do not exceed 3,000–4,000 mg/day (liver toxicity risk). MOH threshold: ≥ 15 days/month.",
+    "drug_interactions": "Alcohol, warfarin (prolonged use), and duplicate combination headache products containing acetaminophen."
+  },
+  "excedrin": {
+    "name": "Excedrin Migraine (Acetaminophen / Aspirin / Caffeine)",
+    "drug_class": "combination",
+    "indications": "OTC combination analgesic for acute migraine headache.",
+    "warnings": "High MOH risk because it combines three active agents — keep strictly < 10 days/month.",
+    "drug_interactions": "Avoid other NSAIDs, aspirin, acetaminophen-containing cold meds, anticoagulants, and excessive caffeine."
+  },
+  "ergotamine": {
+    "name": "Ergotamine / Dihydroergotamine",
+    "drug_class": "ergot",
+    "indications": "Refractory acute migraine attacks in specialist-supervised cases.",
+    "warnings": "Strict MOH threshold: ≥ 10 days/month. Contraindicated in pregnancy, vascular disease, and hemiplegic migraine.",
+    "drug_interactions": "Contraindicated with triptans (24h washout), potent CYP3A4 inhibitors (macrolides, ritonavir), and beta-blockers."
+  },
+  "topiramate": {
+    "name": "Topiramate",
+    "drug_class": "preventive",
+    "indications": "Preventive therapy to reduce monthly migraine frequency (≥ 4 attacks/month or chronic migraine).",
+    "warnings": "Does not count toward MOH acute medication limits. Stay well hydrated (kidney stone risk); teratogenic risk in pregnancy.",
+    "drug_interactions": "May reduce efficacy of hormonal contraceptives at higher doses; additive sedation with CNS depressants."
+  }
+}

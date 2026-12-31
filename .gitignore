@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+web/node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+web/dist/
+dist/
+build/
+*.tsbuildinfo
+
+# Environment variables / Secrets (NEVER commit!)
+.env
+.env.local
+.env.*.local
+web/.env
+web/.env.local
+!.env.example
+!web/.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+npm-debug.log*

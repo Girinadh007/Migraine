@@ -1,0 +1,1180 @@
+{
+  "dataset": {
+    "name": "Migraine Symptom Dataset for Classification (F1000Research)",
+    "doi": "10.12688/f1000research.23181.2",
+    "rows": 400,
+    "original_columns": 24,
+    "features_used": 22,
+    "dropped_constant_columns": [
+      "Ataxia"
+    ],
+    "train_rows": 320,
+    "test_rows": 80,
+    "smote_k_neighbors": 5,
+    "split_strategy": "80/20 stratified (random_state=42)",
+    "class_distribution": {
+      "Typical aura with migraine": {
+        "count": 247,
+        "percentage": 61.75
+      },
+      "Migraine without aura": {
+        "count": 60,
+        "percentage": 15.0
+      },
+      "Familial hemiplegic migraine": {
+        "count": 24,
+        "percentage": 6.0
+      },
+      "Typical aura without migraine": {
+        "count": 20,
+        "percentage": 5.0
+      },
+      "Basilar-type aura": {
+        "count": 18,
+        "percentage": 4.5
+      },
+      "Other": {
+        "count": 17,
+        "percentage": 4.25
+      },
+      "Sporadic hemiplegic migraine": {
+        "count": 14,
+        "percentage": 3.5
+      }
+    }
+  },
+  "best_model": "Random Forest (Baseline)",
+  "best_metrics": {
+    "accuracy": 0.9125,
+    "macro_f1": 0.8225,
+    "weighted_f1": 0.9117,
+    "macro_precision": 0.8743,
+    "macro_recall": 0.7989
+  },
+  "best_cv_macro_f1": {
+    "mean": 0.7126,
+    "std": 0.1067
+  },
+  "classes": [
+    "Basilar-type aura",
+    "Familial hemiplegic migraine",
+    "Migraine without aura",
+    "Other",
+    "Sporadic hemiplegic migraine",
+    "Typical aura with migraine",
+    "Typical aura without migraine"
+  ],
+  "feature_columns": [
+    "Age",
+    "Duration",
+    "Frequency",
+    "Location",
+    "Character",
+    "Intensity",
+    "Nausea",
+    "Vomit",
+    "Phonophobia",
+    "Photophobia",
+    "Visual",
+    "Sensory",
+    "Dysphasia",
+    "Dysarthria",
+    "Vertigo",
+    "Tinnitus",
+    "Hypoacusis",
+    "Diplopia",
+    "Defect",
+    "Conscience",
+    "Paresthesia",
+    "DPF"
+  ],
+  "feature_stats": {
+    "Age": {
+      "min": 15,
+      "max": 77,
+      "mean": 31.7,
+      "unique": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        64,
+        67,
+        68,
+        69,
+        70,
+        77
+      ]
+    },
+    "Duration": {
+      "min": 1,
+      "max": 3,
+      "mean": 1.61,
+      "unique": [
+        1,
+        2,
+        3
+      ]
+    },
+    "Frequency": {
+      "min": 1,
+      "max": 8,
+      "mean": 2.37,
+      "unique": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "Location": {
+      "min": 0,
+      "max": 2,
+      "mean": 0.97,
+      "unique": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Character": {
+      "min": 0,
+      "max": 2,
+      "mean": 0.98,
+      "unique": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Intensity": {
+      "min": 0,
+      "max": 3,
+      "mean": 2.47,
+      "unique": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "Nausea": {
+      "min": 0,
+      "max": 1,
+      "mean": 0.99,
+      "unique": [
+        0,
+        1
+      ]
+    },
+    "Vomit": {
+      "min": 0,
+      "max": 1,
+      "mean": 0.32,
+      "unique": [
+        0,
+        1
+      ]
+    },
+    "Phonophobia": {
+      "min": 0,
+      "max": 1,
+      "mean": 0.98,
+      "unique": [
+        0,
+        1
+      ]
+    },
+    "Photophobia": {
+      "min": 0,
+      "max": 1,
+      "mean": 0.98,
+      "unique": [
+        0,
+        1
+      ]
+    },
+    "Visual": {
+      "min": 0,
+      "max": 4,
+      "mean": 1.49,
+      "unique": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "Sensory": {
+      "min": 0,
+      "max": 2,
+      "mean": 0.3,
+      "unique": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Dysphasia": {
+      "min": 0,
+      "max": 1,
+      "mean": 0.04,
+      "unique": [
+        0,
+        1
+      ]
+    },
+    "Dysarthria": {
+      "min": 0,
+      "max": 1,
+      "mean": 0.0,
+      "unique": [
+        0,
+        1
+      ]
+    },
+    "Vertigo": {
+      "min": 0,
+      "max": 1,
+      "mean": 0.12,
+      "unique": [
+        0,
+        1
+      ]
+    },
+    "Tinnitus": {
+      "min": 0,
+      "max": 1,
+      "mean": 0.06,
+      "unique": [
+        0,
+        1
+      ]
+    },
+    "Hypoacusis": {
+      "min": 0,
+      "max": 1,
+      "mean": 0.01,
+      "unique": [
+        0,
+        1
+      ]
+    },
+    "Diplopia": {
+      "min": 0,
+      "max": 1,
+      "mean": 0.01,
+      "unique": [
+        0,
+        1
+      ]
+    },
+    "Defect": {
+      "min": 0,
+      "max": 1,
+      "mean": 0.01,
+      "unique": [
+        0,
+        1
+      ]
+    },
+    "Conscience": {
+      "min": 0,
+      "max": 1,
+      "mean": 0.02,
+      "unique": [
+        0,
+        1
+      ]
+    },
+    "Paresthesia": {
+      "min": 0,
+      "max": 1,
+      "mean": 0.01,
+      "unique": [
+        0,
+        1
+      ]
+    },
+    "DPF": {
+      "min": 0,
+      "max": 1,
+      "mean": 0.41,
+      "unique": [
+        0,
+        1
+      ]
+    }
+  },
+  "feature_importances": [
+    {
+      "feature": "Age",
+      "importance": 0.1412
+    },
+    {
+      "feature": "Intensity",
+      "importance": 0.1272
+    },
+    {
+      "feature": "Visual",
+      "importance": 0.1096
+    },
+    {
+      "feature": "DPF",
+      "importance": 0.092
+    },
+    {
+      "feature": "Vertigo",
+      "importance": 0.0828
+    },
+    {
+      "feature": "Phonophobia",
+      "importance": 0.0675
+    },
+    {
+      "feature": "Frequency",
+      "importance": 0.0663
+    },
+    {
+      "feature": "Location",
+      "importance": 0.0646
+    },
+    {
+      "feature": "Character",
+      "importance": 0.0638
+    },
+    {
+      "feature": "Photophobia",
+      "importance": 0.0581
+    },
+    {
+      "feature": "Nausea",
+      "importance": 0.0271
+    },
+    {
+      "feature": "Sensory",
+      "importance": 0.0229
+    },
+    {
+      "feature": "Duration",
+      "importance": 0.0196
+    },
+    {
+      "feature": "Dysphasia",
+      "importance": 0.0159
+    },
+    {
+      "feature": "Tinnitus",
+      "importance": 0.013
+    },
+    {
+      "feature": "Vomit",
+      "importance": 0.0123
+    },
+    {
+      "feature": "Hypoacusis",
+      "importance": 0.0094
+    },
+    {
+      "feature": "Defect",
+      "importance": 0.0036
+    },
+    {
+      "feature": "Conscience",
+      "importance": 0.0021
+    },
+    {
+      "feature": "Diplopia",
+      "importance": 0.0006
+    },
+    {
+      "feature": "Paresthesia",
+      "importance": 0.0003
+    },
+    {
+      "feature": "Dysarthria",
+      "importance": 0.0001
+    }
+  ],
+  "models": [
+    {
+      "model": "Random Forest (Baseline)",
+      "uses_smote": false,
+      "cv_5fold_macro_f1_mean": 0.7126,
+      "cv_5fold_macro_f1_std": 0.1067,
+      "test": {
+        "accuracy": 0.9125,
+        "macro_f1": 0.8225,
+        "weighted_f1": 0.9117,
+        "macro_precision": 0.8743,
+        "macro_recall": 0.7989
+      },
+      "per_class": {
+        "Basilar-type aura": {
+          "precision": 0.6667,
+          "recall": 0.5,
+          "f1": 0.5714,
+          "support": 4
+        },
+        "Familial hemiplegic migraine": {
+          "precision": 0.5714,
+          "recall": 0.8,
+          "f1": 0.6667,
+          "support": 5
+        },
+        "Migraine without aura": {
+          "precision": 0.9231,
+          "recall": 1.0,
+          "f1": 0.96,
+          "support": 12
+        },
+        "Other": {
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8,
+          "support": 3
+        },
+        "Sporadic hemiplegic migraine": {
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8,
+          "support": 3
+        },
+        "Typical aura with migraine": {
+          "precision": 0.9592,
+          "recall": 0.9592,
+          "f1": 0.9592,
+          "support": 49
+        },
+        "Typical aura without migraine": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        }
+      },
+      "confusion_matrix": [
+        [
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          12,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          47,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "model": "Random Forest (Balanced + SMOTE)",
+      "uses_smote": true,
+      "cv_5fold_macro_f1_mean": 0.7167,
+      "cv_5fold_macro_f1_std": 0.0633,
+      "test": {
+        "accuracy": 0.85,
+        "macro_f1": 0.691,
+        "weighted_f1": 0.8549,
+        "macro_precision": 0.805,
+        "macro_recall": 0.6949
+      },
+      "per_class": {
+        "Basilar-type aura": {
+          "precision": 0.4,
+          "recall": 0.5,
+          "f1": 0.4444,
+          "support": 4
+        },
+        "Familial hemiplegic migraine": {
+          "precision": 0.4,
+          "recall": 0.8,
+          "f1": 0.5333,
+          "support": 5
+        },
+        "Migraine without aura": {
+          "precision": 0.8571,
+          "recall": 1.0,
+          "f1": 0.9231,
+          "support": 12
+        },
+        "Other": {
+          "precision": 1.0,
+          "recall": 0.3333,
+          "f1": 0.5,
+          "support": 3
+        },
+        "Sporadic hemiplegic migraine": {
+          "precision": 1.0,
+          "recall": 0.3333,
+          "f1": 0.5,
+          "support": 3
+        },
+        "Typical aura with migraine": {
+          "precision": 0.9778,
+          "recall": 0.898,
+          "f1": 0.9362,
+          "support": 49
+        },
+        "Typical aura without migraine": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        }
+      },
+      "confusion_matrix": [
+        [
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          12,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          3,
+          1,
+          0,
+          0,
+          44,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "model": "XGBoost (SMOTE)",
+      "uses_smote": true,
+      "cv_5fold_macro_f1_mean": 0.7067,
+      "cv_5fold_macro_f1_std": 0.0673,
+      "test": {
+        "accuracy": 0.8125,
+        "macro_f1": 0.6452,
+        "weighted_f1": 0.8171,
+        "macro_precision": 0.6503,
+        "macro_recall": 0.6605
+      },
+      "per_class": {
+        "Basilar-type aura": {
+          "precision": 0.3333,
+          "recall": 0.5,
+          "f1": 0.4,
+          "support": 4
+        },
+        "Familial hemiplegic migraine": {
+          "precision": 0.4286,
+          "recall": 0.6,
+          "f1": 0.5,
+          "support": 5
+        },
+        "Migraine without aura": {
+          "precision": 0.8571,
+          "recall": 1.0,
+          "f1": 0.9231,
+          "support": 12
+        },
+        "Other": {
+          "precision": 0.5,
+          "recall": 0.3333,
+          "f1": 0.4,
+          "support": 3
+        },
+        "Sporadic hemiplegic migraine": {
+          "precision": 0.5,
+          "recall": 0.3333,
+          "f1": 0.4,
+          "support": 3
+        },
+        "Typical aura with migraine": {
+          "precision": 0.9333,
+          "recall": 0.8571,
+          "f1": 0.8936,
+          "support": 49
+        },
+        "Typical aura without migraine": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        }
+      },
+      "confusion_matrix": [
+        [
+          2,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          3,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          12,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          3,
+          1,
+          0,
+          1,
+          42,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "model": "SVM RBF (Class-Weighted + SMOTE)",
+      "uses_smote": true,
+      "cv_5fold_macro_f1_mean": 0.7898,
+      "cv_5fold_macro_f1_std": 0.0275,
+      "test": {
+        "accuracy": 0.8,
+        "macro_f1": 0.745,
+        "weighted_f1": 0.8259,
+        "macro_precision": 0.7773,
+        "macro_recall": 0.7864
+      },
+      "per_class": {
+        "Basilar-type aura": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75,
+          "support": 4
+        },
+        "Familial hemiplegic migraine": {
+          "precision": 0.2941,
+          "recall": 1.0,
+          "f1": 0.4545,
+          "support": 5
+        },
+        "Migraine without aura": {
+          "precision": 0.9231,
+          "recall": 1.0,
+          "f1": 0.96,
+          "support": 12
+        },
+        "Other": {
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8,
+          "support": 3
+        },
+        "Sporadic hemiplegic migraine": {
+          "precision": 0.5,
+          "recall": 0.3333,
+          "f1": 0.4,
+          "support": 3
+        },
+        "Typical aura with migraine": {
+          "precision": 0.9737,
+          "recall": 0.7551,
+          "f1": 0.8506,
+          "support": 49
+        },
+        "Typical aura without migraine": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        }
+      },
+      "confusion_matrix": [
+        [
+          3,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          12,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          11,
+          0,
+          0,
+          1,
+          37,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "model": "DNN / MLP (SMOTE)",
+      "uses_smote": true,
+      "cv_5fold_macro_f1_mean": 0.8006,
+      "cv_5fold_macro_f1_std": 0.1,
+      "test": {
+        "accuracy": 0.8375,
+        "macro_f1": 0.7647,
+        "weighted_f1": 0.8498,
+        "macro_precision": 0.8424,
+        "macro_recall": 0.7862
+      },
+      "per_class": {
+        "Basilar-type aura": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75,
+          "support": 4
+        },
+        "Familial hemiplegic migraine": {
+          "precision": 0.3846,
+          "recall": 1.0,
+          "f1": 0.5556,
+          "support": 5
+        },
+        "Migraine without aura": {
+          "precision": 0.7857,
+          "recall": 0.9167,
+          "f1": 0.8462,
+          "support": 12
+        },
+        "Other": {
+          "precision": 1.0,
+          "recall": 0.3333,
+          "f1": 0.5,
+          "support": 3
+        },
+        "Sporadic hemiplegic migraine": {
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8,
+          "support": 3
+        },
+        "Typical aura with migraine": {
+          "precision": 0.9762,
+          "recall": 0.8367,
+          "f1": 0.9011,
+          "support": 49
+        },
+        "Typical aura without migraine": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        }
+      },
+      "confusion_matrix": [
+        [
+          3,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          11,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          6,
+          2,
+          0,
+          0,
+          41,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "model": "SVM RBF (Class-Weighted, No SMOTE)",
+      "uses_smote": false,
+      "cv_5fold_macro_f1_mean": 0.7825,
+      "cv_5fold_macro_f1_std": 0.0446,
+      "test": {
+        "accuracy": 0.7875,
+        "macro_f1": 0.7493,
+        "weighted_f1": 0.8147,
+        "macro_precision": 0.8368,
+        "macro_recall": 0.7835
+      },
+      "per_class": {
+        "Basilar-type aura": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75,
+          "support": 4
+        },
+        "Familial hemiplegic migraine": {
+          "precision": 0.2778,
+          "recall": 1.0,
+          "f1": 0.4348,
+          "support": 5
+        },
+        "Migraine without aura": {
+          "precision": 0.8571,
+          "recall": 1.0,
+          "f1": 0.9231,
+          "support": 12
+        },
+        "Other": {
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8,
+          "support": 3
+        },
+        "Sporadic hemiplegic migraine": {
+          "precision": 1.0,
+          "recall": 0.3333,
+          "f1": 0.5,
+          "support": 3
+        },
+        "Typical aura with migraine": {
+          "precision": 0.973,
+          "recall": 0.7347,
+          "f1": 0.8372,
+          "support": 49
+        },
+        "Typical aura without migraine": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        }
+      },
+      "confusion_matrix": [
+        [
+          3,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          12,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          12,
+          1,
+          0,
+          0,
+          36,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4
+        ]
+      ]
+    }
+  ],
+  "generated_at": "2026-12-31T02:53:54.785112+00:00"
+}
